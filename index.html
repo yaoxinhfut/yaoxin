@@ -50,6 +50,19 @@
     #tip { margin: 12px 0 0; min-height: 1.7em; color: var(--text); }
     footer { margin-top: 36px; color: var(--muted); font-size: 13px; }
     code { background: rgba(255,255,255,.1); padding: 2px 6px; border-radius: 5px; font-size: 13px; }
+    .goal-row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    #goalInput {
+      flex: 1 1 220px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line);
+      border-radius: 10px; background: rgba(0,0,0,.2); color: var(--text); font-size: 15px;
+    }
+    #goalInput:focus-visible { outline: 2px solid var(--accent); }
+    #addGoal { margin-top: 0; }
+    #goalList { list-style: none; padding: 0; margin: 14px 0 0; }
+    #goalList li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
+    #goalList li.done span { text-decoration: line-through; opacity: .55; }
+    #goalList li span { flex: 1; word-break: break-word; }
+    .del { margin: 0; padding: 4px 10px; background: transparent; border: 1px solid var(--line); font-size: 13px; }
+    .empty { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
   </style>
 </head>
 <body>
@@ -83,6 +96,16 @@
       <p id="tip" aria-live="polite"></p>
     </section>
 
+    <section class="panel">
+      <strong>我的小目标清单</strong>
+      <p style="color:var(--muted);margin:6px 0 0;font-size:14px">写下一件想做的小事，回车或点「添加」；可以勾选完成、删除，刷新页面也不会丢。</p>
+      <div class="goal-row">
+        <input id="goalInput" type="text" maxlength="80" placeholder="例如：学会自己改一次标题" aria-label="输入一个小目标">
+        <button id="addGoal" type="button">添加</button>
+      </div>
+      <ul id="goalList"></ul>
+    </section>
+
     <footer>
       想继续改？在 WorkBuddy 里说「帮我把标题改成 XXX，再推到 GitHub」就行。
       项目说明见 <code>README.md</code>。
@@ -100,6 +123,37 @@
       tip.textContent = tips[Math.min(count, tips.length - 1)];
       count += 1;
     });
+
+    var KEY = "yaoxin-goals";
+    var list = document.getElementById("goalList");
+    var input = document.getElementById("goalInput");
+    function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+    var goals = load();
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(goals)); } catch (e) {} }
+    function render() {
+      list.innerHTML = "";
+      if (!goals.length) {
+        var p = document.createElement("p"); p.className = "empty";
+        p.textContent = "还没有目标，先加一条吧。"; list.appendChild(p); return;
+      }
+      goals.forEach(function (g, i) {
+        var li = document.createElement("li"); if (g.done) li.className = "done";
+        var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!g.done;
+        cb.setAttribute("aria-label", "标记完成：" + g.text);
+        cb.addEventListener("change", function () { goals[i].done = cb.checked; save(); render(); });
+        var span = document.createElement("span"); span.textContent = g.text;
+        var del = document.createElement("button"); del.type = "button"; del.className = "del"; del.textContent = "删除";
+        del.addEventListener("click", function () { goals.splice(i, 1); save(); render(); });
+        li.appendChild(cb); li.appendChild(span); li.appendChild(del); list.appendChild(li);
+      });
+    }
+    function addGoal() {
+      var text = input.value.trim(); if (!text) return;
+      goals.push({ text: text, done: false }); save(); render(); input.value = ""; input.focus();
+    }
+    document.getElementById("addGoal").addEventListener("click", addGoal);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") addGoal(); });
+    render();
   </script>
 </body>
 </html>
