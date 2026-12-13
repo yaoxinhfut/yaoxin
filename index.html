@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的第一个网页 · yaoxin</title>
+  <style>
+    :root {
+      --bg: #0f1220;
+      --card: #1b2036;
+      --text: #f2f4ff;
+      --muted: #a8b0d0;
+      --accent: #7c8cff;
+      --line: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(1200px 600px at 20% -10%, #2a3160 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 56px 20px 72px; }
+    .tag {
+      display: inline-block; padding: 4px 12px; border: 1px solid var(--line);
+      border-radius: 999px; color: var(--muted); font-size: 13px;
+    }
+    h1 { font-size: clamp(28px, 6vw, 44px); margin: 20px 0 10px; letter-spacing: .5px; }
+    .sub { color: var(--muted); font-size: 16px; margin: 0 0 36px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 16px; padding: 22px;
+    }
+    .card h2 { font-size: 17px; margin: 0 0 8px; }
+    .card p { color: var(--muted); font-size: 14px; margin: 0; }
+    .num { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: 1px; }
+    .panel {
+      margin-top: 24px; padding: 24px; border-radius: 16px;
+      border: 1px solid var(--line); background: rgba(124, 140, 255, 0.08);
+    }
+    button {
+      margin-top: 14px; padding: 10px 20px; border: 0; border-radius: 10px;
+      background: var(--accent); color: #fff; font-size: 15px; cursor: pointer;
+    }
+    button:hover { filter: brightness(1.1); }
+    button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    #tip { margin: 12px 0 0; min-height: 1.7em; color: var(--text); }
+    footer { margin-top: 36px; color: var(--muted); font-size: 13px; }
+    code { background: rgba(255,255,255,.1); padding: 2px 6px; border-radius: 5px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="tag">我的第一个项目 · 2026</span>
+    <h1>你好，这是我的第一个网页</h1>
+    <p class="sub">由 WorkBuddy 的「编程大神」技能生成，并通过 GitHub 连接器放进仓库 yaoxin。</p>
+
+    <section class="grid">
+      <article class="card">
+        <div class="num">01 / 它是什么</div>
+        <h2>一个普通的网页文件</h2>
+        <p>整个页面就是 index.html 一个文件，双击就能在浏览器打开，不需要安装任何东西。</p>
+      </article>
+      <article class="card">
+        <div class="num">02 / 怎么改</div>
+        <h2>改文字就是改代码</h2>
+        <p>用记事本或编辑器打开，找到 &lt;h1&gt; 那一行，把标题换成你想要的，保存后刷新浏览器。</p>
+      </article>
+      <article class="card">
+        <div class="num">03 / 放在哪</div>
+        <h2>GitHub 帮你存着</h2>
+        <p>这个文件已经提交到你的仓库，换电脑、误删文件都能找回来，还能看到每次改了什么。</p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <strong>试试这个按钮</strong>
+      <p style="color:var(--muted);margin:6px 0 0;font-size:14px">这是页面里唯一的一小段 JavaScript，用来感受「网页能互动」。</p>
+      <button id="btn" type="button">点我一下</button>
+      <p id="tip" aria-live="polite"></p>
+    </section>
+
+    <footer>
+      想继续改？在 WorkBuddy 里说「帮我把标题改成 XXX，再推到 GitHub」就行。
+      项目说明见 <code>README.md</code>。
+    </footer>
+  </main>
+  <script>
+    var count = 0;
+    var tips = [
+      "成功了！你刚刚触发了一次网页交互。",
+      "再点一次试试 —— 每次点击，页面状态都会变。",
+      "已经点了 " + 3 + " 次啦，剩下的交给你的想象力。"
+    ];
+    document.getElementById("btn").addEventListener("click", function () {
+      var tip = document.getElementById("tip");
+      tip.textContent = tips[Math.min(count, tips.length - 1)];
+      count += 1;
+    });
+  </script>
+</body>
+</html>
